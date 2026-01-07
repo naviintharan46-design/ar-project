@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Web AR Video</title>
+  <!-- A-Frame library -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <!-- AR.js for image tracking -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+  <!-- AR Scene -->
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    
+    <!-- Load assets -->
+    <a-assets>
+      <video id="vid" src="video.mp4" loop crossorigin="anonymous"></video>
+    </a-assets>
+
+    <!-- Marker -->
+    <a-marker type="pattern" url="pattern-photo.patt">
+      <a-video
+        src="#vid"
+        width="1"        <!-- adjust width to fit your photo -->
+        height="0.6"     <!-- adjust height to fit your photo -->
+        position="0 0 0"
+        rotation="-90 0 0"
+      ></a-video>
+    </a-marker>
+
+    <!-- Camera -->
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- Play/Pause video on marker detection -->
+  <script>
+    const marker = document.querySelector('a-marker');
+    const video = document.querySelector('#vid');
+
+    marker.addEventListener('markerFound', () => {
+      video.play();
+    });
+
+    marker.addEventListener('markerLost', () => {
+      video.pause();
+    });
+  </script>
+</body>
+</html>
